@@ -25,7 +25,10 @@
     "onCommand:doubanReader.openGroup",
     "onView:weiboReader.hot",
     "onCommand:weiboReader.refresh",
-    "onCommand:weiboReader.openTopic"
+    "onCommand:weiboReader.openTopic",
+    "onCommand:weiboReader.setCookie",
+    "onCommand:weiboReader.clearCookie",
+    "onCommand:weiboReader.refreshTopic"
   ],
   "contributes": {
     "views": {
@@ -108,6 +111,19 @@
       {
         "command": "weiboReader.openTopic",
         "title": "微博热搜：打开话题"
+      },
+      {
+        "command": "weiboReader.refreshTopic",
+        "title": "微博热搜：刷新当前话题",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "weiboReader.setCookie",
+        "title": "微博热搜：设置浏览器会话"
+      },
+      {
+        "command": "weiboReader.clearCookie",
+        "title": "微博热搜：清除浏览器会话"
       }
     ],
     "menus": {
@@ -137,6 +153,11 @@
         {
           "command": "doubanReader.refreshPost",
           "when": "resourceScheme == douban-reader",
+          "group": "navigation"
+        },
+        {
+          "command": "weiboReader.refreshTopic",
+          "when": "resourceScheme == weibo-reader",
           "group": "navigation"
         }
       ]
