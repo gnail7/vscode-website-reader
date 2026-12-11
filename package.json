@@ -46,7 +46,8 @@
     "onView:typingDemo.view",
     "onCommand:typingDemo.open",
     "onCommand:typingDemo.pause",
-    "onCommand:typingDemo.resume"
+    "onCommand:typingDemo.resume",
+    "onCommand:novelReader.lineStart"
   ],
   "contributes": {
     "views": {
@@ -240,6 +241,27 @@
         "command": "typingDemo.resume",
         "title": "自动输入：继续",
         "icon": "$(debug-start)"
+      },
+      {
+        "command": "novelReader.lineStart",
+        "title": "reading：开启底部逐行阅读",
+        "icon": "$(book)"
+      },
+      {
+        "command": "novelReader.linePrevious",
+        "title": "reading：上一行"
+      },
+      {
+        "command": "novelReader.lineNext",
+        "title": "reading：下一行"
+      },
+      {
+        "command": "novelReader.lineClose",
+        "title": "reading：关闭底部阅读"
+      },
+      {
+        "command": "novelReader.lineNextChapter",
+        "title": "reading：底部阅读下一章"
       }
     ],
     "menus": {
@@ -325,6 +347,11 @@
           "command": "typingDemo.resume",
           "when": "resourceScheme == typing-demo",
           "group": "navigation"
+        },
+        {
+          "command": "novelReader.lineStart",
+          "when": "resourceScheme == novel-reader",
+          "group": "navigation"
         }
       ]
     },
@@ -359,7 +386,21 @@
       "[novel-reading]": {
         "editor.stickyScroll.enabled": false
       }
-    }
+    },
+    "keybindings": [
+      {
+        "command": "novelReader.linePrevious",
+        "key": "alt+left",
+        "mac": "alt+left",
+        "when": "novelReader.lineActive"
+      },
+      {
+        "command": "novelReader.lineNext",
+        "key": "alt+right",
+        "mac": "alt+right",
+        "when": "novelReader.lineActive"
+      }
+    ]
   },
   "scripts": {
     "compile": "tsc -p ./",

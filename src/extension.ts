@@ -1,3 +1,4 @@
+import { registerStatusReader } from "./statusReader";
 import { registerTyping } from "./typing";
 import { registerNovel } from "./novel";
 import { registerZhihu } from "./zhihu";
@@ -131,6 +132,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerZhihu(context);
   registerTyping(context);
   registerNovel(context);
+  registerStatusReader(context);
   registerWeibo(context);
   registerDouban(context, () => vscode.workspace.getConfiguration("hupuReader").get<number>("cacheMinutes", 5));
   context.subscriptions.push(

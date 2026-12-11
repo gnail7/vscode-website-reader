@@ -18,7 +18,8 @@ class NovelDocuments implements vscode.TextDocumentContentProvider {
         el?.querySelectorAll(".readinline,script,style").forEach(e => e.remove());
         return { title: document.querySelector("#title")?.textContent?.trim() || "第 " + location.hash.match(/\/(\d+)\.html/)?.[1] + " 章", body: el?.innerText?.trim() || "" };
       });
-      return "# " + result.title + "\n\n" + result.body + "\n";
+      const body = result.body.replace(/\u3000/g, " ").replace(/\u00a0/g, " ");
+      return "# " + result.title + "\n\n" + body + "\n";
     } catch (error) { return "# 加载失败\n\n" + (error instanceof Error ? error.message : String(error)) + "\n\n请检查 Edge 和网络后重试。\n"; }
     finally { await browser?.close(); }
   }
