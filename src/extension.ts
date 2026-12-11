@@ -1,8 +1,12 @@
+import { registerTyping } from "./typing";
+import { registerNovel } from "./novel";
+import { registerZhihu } from "./zhihu";
 import * as vscode from "vscode";
 import { HupuService, renderPost } from "./hupu";
 import { PostSummary } from "./types";
 import { registerDouban } from "./doubanExtension";
 import { registerWeibo } from "./weibo";
+import { registerTaobao } from "./taobao";
 
 const SCHEME = "hupu-reader";
 function idFromUri(uri: vscode.Uri): string | undefined {
@@ -123,6 +127,10 @@ export function activate(context: vscode.ExtensionContext): void {
   const service = new HupuService(() => vscode.workspace.getConfiguration("hupuReader").get<number>("cacheMinutes", 5));
   const tree = new HotTree(service);
   const documents = new PostDocuments(service);
+  registerTaobao(context);
+  registerZhihu(context);
+  registerTyping(context);
+  registerNovel(context);
   registerWeibo(context);
   registerDouban(context, () => vscode.workspace.getConfiguration("hupuReader").get<number>("cacheMinutes", 5));
   context.subscriptions.push(

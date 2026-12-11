@@ -28,7 +28,25 @@
     "onCommand:weiboReader.openTopic",
     "onCommand:weiboReader.setCookie",
     "onCommand:weiboReader.clearCookie",
-    "onCommand:weiboReader.refreshTopic"
+    "onCommand:weiboReader.refreshTopic",
+    "onView:taobaoReader.recommend",
+    "onCommand:taobaoReader.refresh",
+    "onCommand:taobaoReader.open",
+    "onView:doubanReader.searchView",
+    "onCommand:doubanReader.search",
+    "onCommand:doubanReader.setMovieCookie",
+    "onCommand:doubanReader.clearMovieCookie",
+    "onCommand:doubanReader.refreshSubject",
+    "onView:zhihuReader.hot",
+    "onCommand:zhihuReader.setCookie",
+    "onCommand:zhihuReader.clearCookie",
+    "onView:novelReader.book",
+    "onCommand:novelReader.open",
+    "onCommand:novelReader.search",
+    "onView:typingDemo.view",
+    "onCommand:typingDemo.open",
+    "onCommand:typingDemo.pause",
+    "onCommand:typingDemo.resume"
   ],
   "contributes": {
     "views": {
@@ -39,11 +57,19 @@
         },
         {
           "id": "doubanReader.group",
-          "name": "今天谁又开麦了"
+          "name": "R.E.D"
         },
         {
           "id": "weiboReader.hot",
-          "name": "微博热搜"
+          "name": "Weibo"
+        },
+        {
+          "id": "novelReader.book",
+          "name": "reading"
+        },
+        {
+          "id": "typingDemo.view",
+          "name": "自动输入"
         }
       ]
     },
@@ -124,6 +150,96 @@
       {
         "command": "weiboReader.clearCookie",
         "title": "微博热搜：清除浏览器会话"
+      },
+      {
+        "command": "taobaoReader.refresh",
+        "title": "淘宝推荐：刷新",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "taobaoReader.open",
+        "title": "淘宝推荐：查看商品"
+      },
+      {
+        "command": "doubanReader.search",
+        "title": "豆瓣阅读器：搜索电影和电视剧",
+        "icon": "$(search)"
+      },
+      {
+        "command": "doubanReader.openSubject",
+        "title": "豆瓣阅读器：查看影视作品"
+      },
+      {
+        "command": "doubanReader.setMovieCookie",
+        "title": "????????????"
+      },
+      {
+        "command": "doubanReader.clearMovieCookie",
+        "title": "????????????"
+      },
+      {
+        "command": "doubanReader.refreshSubject",
+        "title": "?????????",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "zhihuReader.refresh",
+        "title": "知乎：刷新热榜",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "zhihuReader.open",
+        "title": "知乎：阅读问题"
+      },
+      {
+        "command": "zhihuReader.setCookie",
+        "title": "知乎：设置浏览器会话"
+      },
+      {
+        "command": "zhihuReader.clearCookie",
+        "title": "知乎：清除浏览器会话"
+      },
+      {
+        "command": "novelReader.open",
+        "title": "小说阅读：打开第 1 章"
+      },
+      {
+        "command": "novelReader.previous",
+        "title": "reading：上一章",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "novelReader.next",
+        "title": "reading：下一章",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "novelReader.refresh",
+        "title": "reading：刷新章节目录",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "novelReader.openChapter",
+        "title": "reading：打开章节"
+      },
+      {
+        "command": "novelReader.search",
+        "title": "reading：搜索小说",
+        "icon": "$(search)"
+      },
+      {
+        "command": "typingDemo.open",
+        "title": "自动输入：打开页面"
+      },
+      {
+        "command": "typingDemo.pause",
+        "title": "自动输入：暂停",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "typingDemo.resume",
+        "title": "自动输入：继续",
+        "icon": "$(debug-start)"
       }
     ],
     "menus": {
@@ -142,6 +258,31 @@
           "command": "weiboReader.refresh",
           "when": "view == weiboReader.hot",
           "group": "navigation"
+        },
+        {
+          "command": "taobaoReader.refresh",
+          "when": "view == taobaoReader.recommend",
+          "group": "navigation"
+        },
+        {
+          "command": "doubanReader.search",
+          "when": "view == doubanReader.searchView",
+          "group": "navigation"
+        },
+        {
+          "command": "zhihuReader.refresh",
+          "when": "view == zhihuReader.hot",
+          "group": "navigation"
+        },
+        {
+          "command": "novelReader.refresh",
+          "when": "view == novelReader.book",
+          "group": "navigation"
+        },
+        {
+          "command": "novelReader.search",
+          "when": "view == novelReader.book",
+          "group": "navigation"
         }
       ],
       "editor/title": [
@@ -159,6 +300,31 @@
           "command": "weiboReader.refreshTopic",
           "when": "resourceScheme == weibo-reader",
           "group": "navigation"
+        },
+        {
+          "command": "doubanReader.refreshSubject",
+          "when": "resourceScheme == douban-movie",
+          "group": "navigation"
+        },
+        {
+          "command": "novelReader.previous",
+          "when": "resourceScheme == novel-reader",
+          "group": "navigation"
+        },
+        {
+          "command": "novelReader.next",
+          "when": "resourceScheme == novel-reader",
+          "group": "navigation"
+        },
+        {
+          "command": "typingDemo.pause",
+          "when": "resourceScheme == typing-demo",
+          "group": "navigation"
+        },
+        {
+          "command": "typingDemo.resume",
+          "when": "resourceScheme == typing-demo",
+          "group": "navigation"
         }
       ]
     },
@@ -173,6 +339,26 @@
           "description": "虎扑和豆瓣的列表及帖子详情内存缓存时间，设为 0 禁用缓存。"
         }
       }
+    },
+    "languages": [
+      {
+        "id": "novel-reading",
+        "aliases": [
+          "Reading"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "novel-reading",
+        "scopeName": "text.novel-reading",
+        "path": "./syntaxes/reading.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[novel-reading]": {
+        "editor.stickyScroll.enabled": false
+      }
     }
   },
   "scripts": {
@@ -182,7 +368,8 @@
     "vscode:prepublish": "npm run compile"
   },
   "dependencies": {
-    "cheerio": "1.0.0"
+    "cheerio": "1.0.0",
+    "playwright-core": "^1.65.2"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

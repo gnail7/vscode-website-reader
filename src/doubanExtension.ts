@@ -1,3 +1,4 @@
+import { registerMovieDocuments } from "./doubanMovie";
 import * as vscode from "vscode";
 import { DoubanAccessError, DoubanPage, DoubanService, DoubanSummary, renderDoubanPost, topicUrl } from "./douban";
 
@@ -123,8 +124,46 @@ function activeUri(arg?: unknown): vscode.Uri | undefined {
 }
 
 export function registerDouban(context: vscode.ExtensionContext, cacheMinutes: () => number): void {
+  registerMovieDocuments(context);
   const service = new DoubanService(cacheMinutes, fetch, () => context.secrets.get(COOKIE_SECRET)), tree = new GroupTree(service), documents = new TopicDocuments(service);
+  interface Subject { id: string; title: string; year?: string; sub_title?: string; type?: string; episode?: string }
+  let results: Subject[] = [];
+  let state = "点击搜索电影或电视剧";
+  const searchChanged = new vscode.EventEmitter<void>();
+  const searchTree: vscode.TreeDataProvider<vscode.TreeItem> = {
+    onDidChangeTreeData: searchChanged.event,
+    getTreeItem: item => item,
+    getChildren: () => results.length ? results.map(subject => {
+      const item = new vscode.TreeItem(subject.title);
+      item.description = [subject.year, subject.sub_title].filter(Boolean).join(" · ");
+      item.command = { command: "doubanReader.openSubject", title: "查看作品", arguments: [subject] };
+      return item;
+    }) : [Object.assign(new vscode.TreeItem(state), { command: { command: "doubanReader.search", title: "搜索" } })]
+  };
   context.subscriptions.push(
+    searchChanged, vscode.window.registerTreeDataProvider("doubanReader.searchView", searchTree),
+    vscode.commands.registerCommand("doubanReader.search", async () => {
+      const query = await vscode.window.showInputBox({ prompt: "搜索豆瓣电影和电视剧", placeHolder: "输入作品名称" });
+      if (!query?.trim()) return;
+      state = "正在搜索…"; results = []; searchChanged.fire();
+      try {
+        const response = await fetch("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(query.trim()), { headers: { "User-Agent": "Mozilla/5.0", "Referer": "https://movie.douban.com/" }, signal: AbortSignal.timeout(15000) });
+        if (!response.ok) throw new Error("豆瓣返回 HTTP " + response.status);
+        const data: unknown = await response.json();
+        if (!Array.isArray(data)) throw new Error("豆瓣返回的数据格式异常");
+        results = data.filter((item: any) => item && typeof item.title === "string" && typeof item.id === "string" && /^\d+$/.test(item.id));
+        state = "没有找到作品，点击重新搜索";
+      } catch (error) { state = "搜索失败，点击重试：" + errorMessage(error); }
+      searchChanged.fire();
+    }),
+    vscode.commands.registerCommand("doubanReader.openSubject", async (subject: Subject) => {
+      if (!subject || !/^\d+$/.test(subject.id)) return;
+      const name = (subject.title.replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").trim() || "????").slice(0, 80);
+      const uri = vscode.Uri.from({ scheme: "douban-movie", path: "/" + subject.id + "/" + name + ".md" });
+      let doc = await vscode.workspace.openTextDocument(uri);
+      if (doc.languageId !== "markdown") doc = await vscode.languages.setTextDocumentLanguage(doc, "markdown");
+      await vscode.window.showTextDocument(doc, { preview: true });
+    }),
     tree, documents,
     vscode.window.registerTreeDataProvider("doubanReader.group", tree),
     vscode.workspace.registerTextDocumentContentProvider(SCHEME, documents),
